@@ -1,0 +1,6 @@
+Citas = COUNTROWS(citas)
+No asistencias = CALCULATE([Citas],citas[estado]="No asistió")
+% No asistencia = DIVIDE([No asistencias],[Citas])
+Pacientes = DISTINCTCOUNT(citas[paciente_id])
+Pacientes con 4+ sesiones = COUNTROWS(FILTER(SUMMARIZE(citas,citas[paciente_id],"n",MAX(citas[sesion_n])),[n]>=4))
+% Retención 4 sesiones = DIVIDE([Pacientes con 4+ sesiones],[Pacientes])
